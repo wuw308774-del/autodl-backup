@@ -1,0 +1,5 @@
+include README_EN.md CHANGELOG.md CONTRIBUTING.md SECURITY.md
+recursive-include docs *.md
+include scripts/install.sh scripts/start.sh
+recursive-include tests *.py
+recursive-include .github/workflows *.yml

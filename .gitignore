@@ -1,0 +1,17 @@
+.venv/
+.python-runtime/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+build/
+dist/
+*.sqlite*
+*.log
+.env
+.env.*
+pcs_config.json
+pcs_uploading.json
+*.pem
+*.key
+*.zip
