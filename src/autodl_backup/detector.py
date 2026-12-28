@@ -6,7 +6,7 @@ import socket
 from pathlib import Path
 from typing import Iterator, Optional
 
-from .config import DATA_ROOTS, Settings
+from .config import DATA_ROOTS, Settings, available_data_roots
 
 
 def _read(path: Path) -> str:
@@ -97,7 +97,7 @@ def effective_cpu() -> int:
 
 def detect(settings: Settings, source: Optional[Path], network_check: bool) -> dict:
     quota, memory = cgroup_limits()
-    roots = [path for path in DATA_ROOTS if path.is_dir()]
+    roots = available_data_roots()
     disks = []
     for path in dict.fromkeys([source, *roots]):
         if path is not None:

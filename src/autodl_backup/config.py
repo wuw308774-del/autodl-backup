@@ -65,9 +65,16 @@ class Settings:
         return tuple(path.resolve() for path in result)
 
 
+def available_data_roots() -> list[Path]:
+    # A non-root user may lack traversal permission on /root.
+    return [
+        path for path in DATA_ROOTS if os.path.isdir(path) and os.access(path, os.R_OK | os.X_OK)
+    ]
+
+
 def choose_source(source: Optional[Path]) -> Path:
     if source is None:
-        source = next((path for path in DATA_ROOTS if path.is_dir()), None)
+        source = next(iter(available_data_roots()), None)
     if source is None:
         raise BackupError("source", "未发现常见数据盘。请用 --source 指定数据目录。")
     if source.is_symlink():
